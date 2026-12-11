@@ -1,10 +1,9 @@
-pipeline {
+﻿pipeline {
     agent any
-
     stages {
         stage('Checkout') {
             steps {
-                checkout scm
+                git branch: 'main', url: 'https://github.com/ftafnannnn/second-assessment.git'
             }
         }
         stage('Compile') {
@@ -18,14 +17,16 @@ pipeline {
             }
             post {
                 always {
-                    junit '**/target/surefire-reports/*.xml'
+                    junit 'target/surefire-reports/*.xml'
                 }
             }
         }
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
+                    withSonarQubeEnv('SonarQube-Local') {
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=second-assessment'
+                    }
                 }
             }
         }
