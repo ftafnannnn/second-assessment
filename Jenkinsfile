@@ -1,4 +1,4 @@
-﻿pipeline {
+pipeline {
     agent any
     stages {
         stage('Checkout') {
@@ -24,9 +24,7 @@
         stage('SonarQube Analysis') {
             steps {
                 withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
-                    withSonarQubeEnv('SonarQube-Local') {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=second-assessment'
-                    }
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=second-assessment -Dsonar.host.url=http://localhost:9000 -Dsonar.token=%SONAR_TOKEN%'
                 }
             }
         }
